@@ -17,6 +17,14 @@
       "videos": 426
     },
     {
+      "id": "reddit",
+      "platform": "reddit",
+      "label": "Reddit",
+      "handle": "",
+      "total": 593,
+      "videos": 470
+    },
+    {
       "id": "x",
       "platform": "x",
       "label": "X / Twitter",
@@ -39,14 +47,6 @@
       "handle": "",
       "total": 222,
       "videos": 69
-    },
-    {
-      "id": "reddit",
-      "platform": "reddit",
-      "label": "Reddit",
-      "handle": "",
-      "total": 201,
-      "videos": 152
     },
     {
       "id": "saas.sheffield",
