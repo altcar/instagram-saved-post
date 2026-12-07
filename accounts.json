@@ -17,6 +17,14 @@
       "videos": 426
     },
     {
+      "id": "x",
+      "platform": "x",
+      "label": "X / Twitter",
+      "handle": "",
+      "total": 276,
+      "videos": 114
+    },
+    {
       "id": "rednote",
       "platform": "rednote",
       "label": "RedNote",
@@ -25,20 +33,20 @@
       "videos": 140
     },
     {
-      "id": "x",
-      "platform": "x",
-      "label": "X / Twitter",
-      "handle": "",
-      "total": 254,
-      "videos": 97
-    },
-    {
       "id": "threads",
       "platform": "threads",
       "label": "Threads",
       "handle": "",
-      "total": 218,
+      "total": 220,
       "videos": 69
+    },
+    {
+      "id": "reddit",
+      "platform": "reddit",
+      "label": "Reddit",
+      "handle": "",
+      "total": 72,
+      "videos": 39
     },
     {
       "id": "saas.sheffield",
@@ -55,14 +63,6 @@
       "handle": "",
       "total": 59,
       "videos": 47
-    },
-    {
-      "id": "reddit",
-      "platform": "reddit",
-      "label": "Reddit",
-      "handle": "",
-      "total": 34,
-      "videos": 12
     },
     {
       "id": "alevelfighter",
