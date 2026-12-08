@@ -9,6 +9,14 @@
       "videos": 8855
     },
     {
+      "id": "reddit",
+      "platform": "reddit",
+      "label": "Reddit",
+      "handle": "",
+      "total": 627,
+      "videos": 498
+    },
+    {
       "id": "prettysushey",
       "platform": "instagram",
       "label": "Instagram · prettysushey",
@@ -17,20 +25,12 @@
       "videos": 426
     },
     {
-      "id": "reddit",
-      "platform": "reddit",
-      "label": "Reddit",
-      "handle": "",
-      "total": 616,
-      "videos": 489
-    },
-    {
       "id": "x",
       "platform": "x",
       "label": "X / Twitter",
       "handle": "",
-      "total": 279,
-      "videos": 115
+      "total": 291,
+      "videos": 123
     },
     {
       "id": "rednote",
