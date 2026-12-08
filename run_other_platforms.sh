@@ -27,10 +27,6 @@ run_archiver() {
 run_archiver /home/over/opencode-linux-x64/x-archiver      /tmp/x-archive/cron.lock
 run_archiver /home/over/opencode-linux-x64/threads-archiver /tmp/threads-archive/cron.lock
 run_archiver /home/over/opencode-linux-x64/reddit-archiver  /tmp/reddit-archive/cron.lock
-if [ -x /home/over/rednote-favorites/rednote_sync.sh ]; then
-  timeout 1800 /home/over/rednote-favorites/rednote_sync.sh >> "$LOG" 2>&1 || true
-fi
-
 # Upload every platform, looping the big ones until no pending media remains.
 for platform in reddit threads rednote; do
   "$PY" publish/hf_bulk_upload.py --platform "$platform" --resume \
