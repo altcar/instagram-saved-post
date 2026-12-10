@@ -14,7 +14,7 @@ if [ -f /tmp/opencode/hf.env ]; then
   set -a; . /tmp/opencode/hf.env; set +a
 fi
 export HF_HUB_DISABLE_PROGRESS_BARS=1
-PY=/tmp/opencode/igvenv/bin/python
+PY=/mnt/friendly/igmlvenv/bin/python
 
 echo "=== $(date -Is) other platforms start ===" >> "$LOG"
 
