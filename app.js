@@ -103,7 +103,16 @@
     accountSelect.id = "hubAccount";
     accountSelect.className = "hubSelect";
     accountSelect.title = "Switch account";
-    $("hubActions").prepend(accountSelect);
+    accountSelect.setAttribute("aria-label", "Switch account");
+    // A labelled, full-width field stays tappable on a 360px screen; the old
+    // bare 150px select was easy to miss inside the compact top bar.
+    const accountField = document.createElement("label");
+    accountField.className = "acctField";
+    const accountCaption = document.createElement("span");
+    accountCaption.textContent = "Account";
+    accountField.appendChild(accountCaption);
+    accountField.appendChild(accountSelect);
+    $("hubActions").prepend(accountField);
     accountSelect.onchange = () => applySource(
       accountSelect.value === "__all__" ? "all" : accountSelect.value);
   }

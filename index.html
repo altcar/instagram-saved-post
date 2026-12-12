@@ -2,31 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c11">
+<meta name="description" content="Mobile-friendly Saved Archive gallery">
 <title>Saved Archive</title>
-<link rel="stylesheet" href="app.css?v=102">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <nav class="socialBar" id="socialBar" aria-label="Saved Archive services"></nav>
 
 <main class="hubMain">
-  <div class="hubTop">
-    <div>
-      <div class="hubTitle" id="hubTitle">Saved Archive</div>
-      <div class="hubSub" id="hubSub">unified local archive</div>
+  <header class="hubTop">
+    <div class="hubHead">
+      <div>
+        <div class="hubTitle" id="hubTitle">Saved Archive</div>
+        <div class="hubSub" id="hubSub">unified local archive</div>
+      </div>
     </div>
     <div class="hubActions" id="hubActions">
       <span class="hubUpdated" id="hubUpdated" title="Last personal-state change">—</span>
-      <button class="hubBtn" id="hubReload" title="Reload this view">⟳ Reload</button>
-      <a class="hubBtn" id="hubOpen" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button class="hubBtn" id="hubReload" title="Reload this view" aria-label="Reload view">⟳</button>
+      <a class="hubBtn" id="hubOpen" target="_blank" rel="noopener" aria-label="Open in new tab">↗</a>
     </div>
-  </div>
+  </header>
   <div class="hubFrameWrap">
     <iframe id="hubFrame" title="Saved Archive view"></iframe>
   </div>
 </main>
 
-<script src="config.js?v=102"></script>
-<script src="app.js?v=102"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+  // Progressive enhancement: the gallery works without the service worker.
+  // The worker only owns the app shell, the manifest and thumbnails. Personal
+  // state (Gist / state Worker edits) is always fetched from the network.
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .catch(function (err) { console.warn("SW registration failed", err); });
+    });
+  }
+</script>
 </body>
 </html>

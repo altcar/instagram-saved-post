@@ -2050,9 +2050,24 @@
     };
   });
   $("closeDrawer").onclick = closeDrawer;
-  $("scrim").onclick = closeDrawer;
+
+  /* Mobile: the filter/category sidebar is a slide-in drawer. */
+  const sideToggle = $("sideToggle");
+  const sidePanel = document.querySelector(".side");
+  function setSide(open) {
+    if (!sidePanel || !sideToggle) return;
+    sidePanel.classList.toggle("open", open);
+    sideToggle.setAttribute("aria-expanded", String(open));
+    if (open) $("scrim").classList.remove("hidden");
+    else if (!$("drawer").classList.contains("open")) $("scrim").classList.add("hidden");
+  }
+  if (sideToggle) sideToggle.onclick = () => setSide(!sidePanel.classList.contains("open"));
+  $("scrim").onclick = () => {
+    if (sidePanel && sidePanel.classList.contains("open")) setSide(false);
+    closeDrawer();
+  };
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeDrawer(); clearSelection(); }
+    if (e.key === "Escape") { setSide(false); closeDrawer(); clearSelection(); }
   });
 
   const io = new IntersectionObserver((entries) => {

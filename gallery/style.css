@@ -527,3 +527,120 @@ video.cMedia{object-fit:contain;background:#05070b}
 .sideGroup[open]>summary:before{content:"▾"}
 .sideGroup>summary span{margin-left:auto;display:flex;gap:6px;text-transform:none;letter-spacing:0}
 .sideGroup .mini{color:#6f7d96;font-size:11px}
+
+/* ============================================================
+   mobile-friendly overrides (branch `mobile-friendly`)
+   Rules: 1 accent, 2 font families, flat menu, bold title, 44px
+   targets, progressive reveal, <1s motion, no gradients/shadows,
+   safe-area insets, no horizontal overflow.
+   ============================================================ */
+:root{
+  --mf-bar:56px;
+  --mf-safe-top:env(safe-area-inset-top,0px);
+  --mf-safe-bottom:env(safe-area-inset-bottom,0px);
+  --mf-safe-left:env(safe-area-inset-left,0px);
+  --mf-safe-right:env(safe-area-inset-right,0px);
+}
+/* Replace the desktop gradients and decorative shadows with flat surfaces. */
+.side{background:var(--panel)!important}
+.top{background:var(--bg)!important}
+.cat.on,.seg button.on,.filterMenu[open] summary{background:var(--panel)!important}
+.brand span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)!important}
+.filterPanel,.drawer,.selectBar,.card.over{box-shadow:none!important}
+.card.over{border:2px solid var(--accent)!important}
+.card:hover{transform:none}
+@keyframes mfRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.brand{animation:mfRise .4s ease-out both}
+.sourceName{animation:mfRise .4s .07s ease-out both}
+.stat{animation:mfRise .4s .14s ease-out both}
+.top .seg{animation:mfRise .4s .21s ease-out both}
+
+/* Touch targets and press feedback apply at every width. */
+button,select,.filterMenu summary,.tag,.cat,.sideGroup>summary,.link,
+.iconBtn,.navBtn,.acct,.acctRow{min-height:44px}
+button:active,.filterMenu summary:active,.tag:active,.cat:active,
+.sideGroup>summary:active,.card:active,.acct:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center}
+/* Small controls inherited from the desktop density are enlarged too. */
+.catTools button,.sideGroup>summary button,#addCat,#clearTag,#resetFilter{
+  min-width:44px;padding:0 10px;display:inline-grid;place-items:center}
+.filterGroup label{min-height:44px}
+.filterGroup input[type=checkbox]{width:44px;height:44px;min-width:44px;min-height:44px;
+  accent-color:var(--accent)}
+#clearFilters{min-width:44px}
+.ownerLink{min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:700px){
+  html,body{max-width:100vw;overflow-x:hidden}
+  #app{display:block;margin-left:0;min-height:100svh}
+
+  /* Flat, horizontally scrollable account/platform menu. */
+  .socialBar{position:sticky;top:0;z-index:60;flex-direction:row;
+    justify-content:flex-start;gap:4px;width:100%;
+    height:calc(var(--mf-bar) + var(--mf-safe-top));
+    padding:var(--mf-safe-top) calc(6px + var(--mf-safe-right)) 0 calc(6px + var(--mf-safe-left));
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;background:var(--bg)!important;
+    border-bottom:1px solid var(--line)}
+  .socialBar::-webkit-scrollbar{display:none}
+  .socialBar .acct{flex:0 0 auto;min-width:52px;min-height:44px;flex-direction:column;
+    gap:0;padding:2px 6px;border:1px solid transparent}
+  .socialBar .acct.on{border-color:var(--accent);background:var(--panel)}
+  .socialBar .acct svg{width:20px;height:20px}
+  .socialBar .railLabel{display:none}
+  .socialBar .acctPanel{position:fixed;top:auto;bottom:calc(8px + var(--mf-safe-bottom));
+    left:8px;right:8px;width:auto;max-height:70dvh;box-shadow:none!important}
+  .socialBar .acctRow{min-height:56px}
+
+  /* Sidebar becomes a slide-in drawer; the scrim is the only overlay. */
+  .side{position:fixed;top:0;left:0;bottom:0;z-index:95;
+    width:min(86vw,320px);height:100dvh;overflow-y:auto;
+    padding:calc(14px + var(--mf-safe-top)) 14px calc(18px + var(--mf-safe-bottom));
+    transform:translateX(-101%);transition:transform .2s ease}
+  .side.open{transform:none}
+  .scrim:not(.hidden){position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6)}
+  .sideToggle{display:inline-grid;place-items:center;flex:none;
+    min-width:44px;min-height:44px;padding:0;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:20px}
+
+  .main{padding:8px calc(10px + var(--mf-safe-right))
+    calc(70px + var(--mf-safe-bottom)) calc(10px + var(--mf-safe-left))}
+  .top{top:calc(var(--mf-bar) + var(--mf-safe-top));flex-wrap:wrap;
+    gap:8px;min-height:52px;padding:8px 0}
+  body.embed .top{top:0}
+  .top .seg button{min-width:44px;min-height:44px;font-size:17px}
+  .top select{flex:1 1 150px;min-width:0;max-width:100%;min-height:44px;font-size:14px}
+  .filterMenu summary{display:inline-flex;align-items:center;padding:0 12px;font-size:14px}
+  .filterPanel{position:fixed;top:auto;bottom:calc(8px + var(--mf-safe-bottom));
+    left:8px;right:8px;width:auto;max-height:70dvh;box-shadow:none!important}
+  .count{margin-left:0;font-size:13px}
+  .hint{display:none}
+
+  /* Single-column cards with readable type and no sideways scrolling. */
+  .grid,.grid.list,.grid.post{display:grid;grid-template-columns:1fr!important;
+    gap:12px;width:100%;max-width:100%}
+  .card{width:100%;max-width:100%;min-height:44px;border-radius:12px}
+  .thumbWrap{aspect-ratio:4/3}
+  .cardBody{padding:10px 12px}
+  .caption{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+  .cardFoot{font-size:13px;gap:8px;flex-wrap:wrap}
+  .play,.navBtn{width:44px;height:44px;min-width:44px;min-height:44px}
+  .play::after{left:15px;top:14px}
+  .pickBox{width:44px;height:44px;min-width:44px;min-height:44px;
+    accent-color:var(--accent)}
+  .sideGroup>summary{min-height:44px;font-size:13px}
+  .sideTip{font-size:13px}
+
+  .drawer{position:fixed;top:0;right:0;bottom:0;z-index:100;
+    width:100vw;max-width:100vw;padding-top:var(--mf-safe-top);
+    padding-bottom:var(--mf-safe-bottom);background:var(--panel);
+    border-left:1px solid var(--line);box-shadow:none!important}
+  .drawerTop{position:sticky;top:0;z-index:2;min-height:56px;background:var(--panel)}
+  .drawerTop .iconBtn{min-width:44px;min-height:44px}
+  .selectBar{left:8px;right:8px;bottom:calc(8px + var(--mf-safe-bottom));
+    width:auto;box-shadow:none!important}
+}
+@media(min-width:701px){.sideToggle{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

@@ -1,54 +1,96 @@
+/* Mobile-first shell for the Saved Archive hub.
+   Rules: 2 font families, 1 accent colour, flat menu, bold title,
+   press feedback, <1s motion, no gradients, no extra shadows. */
 :root{
-  --bg:#0a0c11; --panel:#0e121b; --line:#1e2636; --text:#e9edf6;
-  --muted:#8b96ad; --dim:#66718a; --accent:#c13584; --accent2:#f77737;
+  --bg:#0a0c11; --panel:#10141d; --line:#242d40; --text:#f4f7fc;
+  --muted:#a2aec5; --dim:#78849c; --accent:#c13584;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bar:56px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);
-  font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
-  -webkit-font-smoothing:antialiased}
+  font:16px/1.5 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-button{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
 .hidden{display:none!important}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.socialBar{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:80;display:flex;
-  flex-direction:column;align-items:center;gap:8px;padding:14px 0;
-  background:#0b0e15;border-right:1px solid var(--line)}
-.socialBar a{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
-  color:#8b96ad;text-decoration:none;border:1px solid transparent}
-.socialBar a:hover{background:#161d2a;color:#fff}
-.socialBar a.on{background:linear-gradient(135deg,rgba(193,53,132,.35),rgba(247,119,55,.2));
-  border-color:rgba(193,53,132,.55);color:#fff}
-.socialBar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
-.socialBar .railLabel{position:absolute;left:58px;top:50%;transform:translateY(-50%);
-  background:#121722;border:1px solid #2b364b;border-radius:8px;padding:4px 8px;
-  font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
-.socialBar a:hover .railLabel{opacity:1}
-.socialBar .spacer{margin-top:auto}
+/* Flat top menu — icon + short label, no flyouts on small screens. */
+.socialBar{position:sticky;top:0;z-index:60;display:flex;flex-direction:row;
+  align-items:center;gap:4px;width:100%;height:calc(var(--bar) + var(--safe-top));
+  padding:var(--safe-top) calc(6px + var(--safe-right)) 0 calc(6px + var(--safe-left));
+  background:var(--bg);border-bottom:1px solid var(--line);
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.socialBar::-webkit-scrollbar{display:none}
+.socialBar a{flex:1 0 44px;min-width:44px;min-height:44px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:1px solid transparent;border-radius:8px;color:var(--muted);
+  text-decoration:none;padding:2px;transition:transform .12s ease,background-color .12s ease}
+.socialBar a:active{transform:scale(.94)}
+.socialBar a.on{color:var(--text);background:var(--panel);border-color:var(--accent)}
+.socialBar a:hover{color:var(--text)}
+.socialBar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.socialBar .railLabel{position:static;left:auto;top:auto;transform:none;max-width:68px;
+  font-size:10px;line-height:1.1;opacity:1;pointer-events:auto;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;background:none;border:0;padding:0}
+.socialBar .spacer{display:none}
 
-.hubMain{margin-left:52px;height:100vh;display:flex;flex-direction:column;min-width:0}
-.hubTop{display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:10px 16px;border-bottom:1px solid var(--line);flex:none;background:#0b0e15}
-.hubTitle{font-size:14px;font-weight:750;letter-spacing:-.2px}
-.hubSub{font-size:10.5px;color:var(--dim);margin-top:1px}
-.hubActions{display:flex;align-items:center;gap:8px}
-.hubBtn{background:#151b27;border:1px solid var(--line);border-radius:9px;padding:6px 10px;
-  color:var(--muted);text-decoration:none;font-size:11.5px;cursor:pointer}
-.hubBtn:hover{color:#fff;border-color:#3a4a68}
-.hubUpdated{font-size:11px;color:#66718a;letter-spacing:.1px;white-space:nowrap;
-  padding:0 2px;user-select:none}
-.hubFrameWrap{flex:1;min-height:0;padding:10px 12px 12px}
-#hubFrame{width:100%;height:100%;border:1px solid var(--line);border-radius:14px;
-  background:#0d1119}
+/* Compact sticky header. */
+.hubMain{margin-left:0;min-height:100vh;display:flex;flex-direction:column}
+.hubTop{position:sticky;top:calc(var(--bar) + var(--safe-top));z-index:55;
+  display:flex;flex-direction:column;gap:8px;padding:10px 12px 10px;
+  background:var(--bg);border-bottom:1px solid var(--line)}
+.hubHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.hubTitle{font-size:28px;font-weight:800;letter-spacing:-.9px;line-height:1.05;
+  animation:riseIn .42s ease-out both}
+.hubSub{font-size:13px;line-height:1.25;color:var(--muted);margin-top:2px;
+  animation:riseIn .42s .08s ease-out both}
+.hubActions{display:flex;align-items:flex-end;gap:8px;min-width:0;
+  animation:riseIn .42s .16s ease-out both}
+.acctField{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.acctField>span{font-size:10px;line-height:1;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted)}
+.hubSelect,#hubAccount{width:100%;min-width:0;min-height:44px;padding:0 12px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  color:var(--text);font-size:15px;font-weight:600;outline:none;
+  transition:border-color .12s ease,transform .12s ease}
+.hubSelect:focus,#hubAccount:focus{border-color:var(--accent)}
+.hubSelect:active,#hubAccount:active{transform:scale(.985)}
+.hubBtn{display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;
+  padding:0 12px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;color:var(--muted);text-decoration:none;font-size:20px;
+  cursor:pointer;transition:transform .12s ease,border-color .12s ease,color .12s ease}
+.hubBtn:hover{color:var(--text);border-color:var(--accent)}
+.hubBtn:active{transform:scale(.92)}
+.hubUpdated{font-size:11px;color:var(--dim);white-space:nowrap;user-select:none;
+  align-self:flex-end;padding-bottom:12px}
 
-@media(max-width:700px){
-  .socialBar{width:46px}
-  .hubMain{margin-left:46px}
-  .hubSub{display:none}
+.hubFrameWrap{flex:1;min-height:0;
+  padding:8px calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left))}
+#hubFrame{width:100%;height:100%;min-height:60vh;border:1px solid var(--line);
+  border-radius:10px;background:var(--panel)}
+
+/* Desktop keeps the same visual language with a vertical menu. */
+@media(min-width:760px){
+  .socialBar{position:fixed;top:0;bottom:0;left:0;width:56px;height:100vh;
+    flex-direction:column;justify-content:flex-start;padding:12px 0;
+    border-right:1px solid var(--line);border-bottom:0;overflow:visible}
+  .socialBar a{flex:0 0 44px;width:44px}
+  .socialBar .railLabel{display:none}
+  .hubMain{margin-left:56px;height:100vh}
+  .hubTop{flex-direction:row;align-items:center;top:0;padding:10px 18px}
+  .hubTitle{font-size:22px}
+  .hubActions{align-items:center;margin-left:auto}
+  .acctField{flex:0 0 240px;min-width:180px}
+  .hubUpdated{align-self:auto;padding-bottom:0}
+  #hubFrame{min-height:0;border-radius:12px}
 }
-
-.hubSelect{background:#151b27;border:1px solid var(--line);border-radius:9px;
-  color:var(--text);padding:6px 9px;font-size:11.5px;max-width:260px;outline:none}
-.hubSelect:focus{border-color:#3a4a68}
-@media(max-width:700px){.hubSelect{max-width:150px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
