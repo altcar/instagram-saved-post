@@ -19,6 +19,7 @@
     const route = raw === "x" || raw === "twitter"
         || srcKey === "x" || srcKey === "twitter" ? "twitter"
       : raw === "reddit" || srcKey === "reddit" ? "reddit"
+      : raw === "telegram" || srcKey === "telegram" ? "telegram"
       : raw === "threads" || srcKey === "threads" ? "threads"
       : raw === "rednote" || srcKey === "rednote" ? "rednote" : "instagram";
     const q = new URLSearchParams({ platform: route });
@@ -276,7 +277,7 @@
   const platformName = (p) => ({
     instagram: "Instagram", rednote: "RedNote", xiaohongshu: "RedNote",
     threads: "Threads", twitter: "X / Twitter", x: "X / Twitter",
-    reddit: "Reddit",
+    reddit: "Reddit", telegram: "Telegram",
   }[String(p || "").toLowerCase()] || String(p || "Source"));
 
   function apiUrl(url) {

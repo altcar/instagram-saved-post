@@ -5,8 +5,16 @@
       "platform": "instagram",
       "label": "Instagram · shalevfrfr",
       "handle": "",
-      "total": 12825,
-      "videos": 9176
+      "total": 12947,
+      "videos": 9273
+    },
+    {
+      "id": "telegram",
+      "platform": "telegram",
+      "label": "Telegram",
+      "handle": "",
+      "total": 2706,
+      "videos": 52
     },
     {
       "id": "reddit",

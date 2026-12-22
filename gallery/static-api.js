@@ -2,7 +2,7 @@
 (() => {
   window.__STATIC = true;
   const nativeFetch = window.fetch.bind(window);
-  const ready = nativeFetch("manifest.json?nc=202612230258", { cache: "no-store" })
+  const ready = nativeFetch("manifest.json?nc=202612230330", { cache: "no-store" })
     .then((r) => r.json())
     .then(async (data) => {
       posts = data.posts || [];
@@ -120,7 +120,7 @@
   const MEDIA_TOKEN_URL = String(MEDIA.tokenUrl
     || (d1Url ? d1Url.replace(/\/+$/, "") + "/media-token" : "")).replace(/\/+$/, "");
   const MEDIA_REPOS = ["ig-archive-test", "ig-archive-nsfw"];
-  const MEDIA_PREFIXES = ["posts/", "threads/", "x/", "rednote/", "reddit/"];
+  const MEDIA_PREFIXES = ["posts/", "threads/", "x/", "rednote/", "reddit/", "telegram/"];
   const mediaTokens = {};
   let mediaTokenExp = 0;
   let overrides = {};
@@ -265,7 +265,7 @@
     sync.lastError = String(err && err.message || err || "sync failed");
   }
 
-  const REGISTRY_PLATFORMS = ["instagram", "x", "threads", "reddit", "rednote"];
+  const REGISTRY_PLATFORMS = ["instagram", "x", "threads", "reddit", "rednote", "telegram"];
   const REGISTRY_RESERVED = new Set([
     "platforms", "t", "pt", "platform_t", "version", "updated_at",
     "migrated_from", "migrated_at",
