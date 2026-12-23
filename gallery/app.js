@@ -47,7 +47,7 @@
   window.addEventListener("load", stripLegacyBackupUI);
 
   const state = {
-    source: params.get("source") || (isRednotePath ? "rednote-main" : "instagram-main"),    q: "", category: "", suggested: "", tagStates: new Map(), owner: "", sort: "manual", view: "grid",
+    source: params.get("source") || (isRednotePath ? "rednote-main" : "instagram-main"),    q: "", category: "", suggested: "", tagStates: new Map(), owner: "", sort: params.get("sort") || "newest", view: "grid",
     filters: new Set(), onlyCats: new Set(),
     offset: 0, limit: 60, total: 0, items: [], loading: false, done: false,
     selected: new Set(),
