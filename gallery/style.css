@@ -41,8 +41,57 @@ a{color:inherit}
   border:1px solid transparent;text-transform:capitalize;
 }
 .cat:hover{background:#151a25;color:var(--text)}
-.cat.on{background:linear-gradient(90deg,rgba(193,53,132,.18),rgba(247,119,55,.08));
-  border-color:rgba(193,53,132,.35);color:var(--text)}
+/* ========== IG/Reddit flat theme override (redesign-ig-reddit) ========== */
+:root{
+  --bg:#000000; --panel:#121212; --panel2:#0b0b0c; --line:#262626;
+  --text:#f5f5f5; --muted:#a8a8a8; --dim:#737373;
+  --accent:#ff4500; --accent2:#ff4500; --good:#46d160; --bad:#ff585b;
+  --radius:10px;
+}
+body{
+  background:#000000;color:#f5f5f5;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+.side{
+  background:#000000;border-right:1px solid #262626;padding:18px 14px 26px;
+}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.4px;color:#ffffff}
+.brand span{background:none;color:#ff4500;-webkit-background-clip:unset;background-clip:unset}
+.search{background:#1a1a1b;border:1px solid #343536;border-radius:999px;padding:8px 14px}
+.search:focus-within{border-color:#ff4500}
+.cat{border-radius:8px;transition:background-color .14s ease,color .14s ease,transform .1s ease}
+.cat:hover{background:#1a1a1b;color:#fff}
+.cat:active{transform:scale(0.98)}
+.cat.on{background:#1a1a1b;border-color:#ff4500;color:#ffffff;font-weight:600}
+.top{
+  background:#000000;border-bottom:1px solid #262626;backdrop-filter:none;
+}
+.seg button,#sort,.filterMenu summary,.btn{
+  background:#1a1a1b;border:1px solid #343536;border-radius:8px;color:#f5f5f5;
+  transition:transform .1s ease,background-color .14s ease,border-color .14s ease;
+}
+.seg button:hover,#sort:hover,.filterMenu summary:hover,.btn:hover{border-color:#666;background:#272729}
+.seg button:active,#sort:active,.btn:active{transform:scale(0.96)}
+.seg button.on{background:#ff4500;border-color:#ff4500;color:#ffffff}
+/* IG-clean 3-column square grid with flat hover chrome */
+.grid.grid{gap:4px}
+.grid.grid .card{
+  background:#121212;border:1px solid #262626;border-radius:4px;box-shadow:none;
+  transition:transform .14s ease,border-color .14s ease;
+}
+.grid.grid .card:hover{transform:none;border-color:#555}
+.grid.grid .card:active{transform:scale(0.985)}
+/* Reddit-style card feed for List & Post views */
+.grid.list,.grid.post{gap:10px;max-width:760px;margin:0 auto}
+.grid.list .card,.grid.post .card{
+  background:#121212;border:1px solid #262626;border-radius:10px;box-shadow:none;
+}
+.grid.list .card:hover,.grid.post .card:hover{border-color:#444}
+@media(max-width:760px){
+  .grid.grid{gap:2px}
+  .grid.grid .card{border-radius:0;border-left:0;border-right:0}
+}
+
 .cat b{font-size:11px;color:var(--dim);font-weight:600}
 .tagCloud{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:11.5px;color:var(--muted);background:#141a26;border:1px solid var(--line);
